@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <script>
+      /// This is done by pure js and ajax but it created number of code which is not good so instead of this we are using js library jquery. Which make our application fast and reduce extra number of code.
+      function loadAboutInfo() {
+        var textload = new XMLHttpRequest();
+        textload.open("GET", "About.html");
+
+        textload.onreadystatechange = function () {
+          if (textload.readyState == 4 && textload.status === 200) {
+            let newData = document.createElement("div");
+            newData.innerHTML = textload.responseText;
+
+            document.getElementById("about").appendChild(newData);
+          }
+        };
+
+        textload.send();
+      }
+    </script>
+  </head>
+  <body>
+    <h1>Home page of this application</h1>
+    <h3>we are working on ajax</h3>
+    <ul>
+      <h1>AJAX is a developer's dream, because you can:</h1>
+      <li>Update a web page without reloading the page</li>
+      <li>Request data from a server - after the page has loaded</li>
+      <li>Receive data from a server - after the page has loaded</li>
+      <li>Send data to a server - in the background</li>
+    </ul>
+
+    <div>
+      <button onclick="loadAboutInfo()">About Info</button>
+      <div id="about">Click Me</div>
+      <div class="div-about"></div>
+    </div>
+  </body>
+
+  <!-- //This code is use when you worked with jquery and ajax. -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+  <script>
+    $(document).ready(function () {
+      $("#about").click(function () {
+        $.get("About.html", function (About) {
+          var newDiv = $("<div></div>").html(About);
+          $(".div-about").html(newDiv);
+        });
+      });
+    });
+  </script>
+</html>
